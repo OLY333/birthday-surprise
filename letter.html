@@ -41,19 +41,20 @@
         }
 
         .music-control {
-            width: min(90%, 300px);
-            margin: 20px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 14px;
-        }
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+}
 
-        .music-control input {
-            width: 130px;
-            accent-color: #ff6699;
-        }
+.music-control button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff6699;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
     </style>
 </head>
 
@@ -71,32 +72,26 @@
     </main>
 
     <div class="music-control">
-        <span>🎵 BGM</span>
-        <input
-            type="range"
-            id="volume"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.25"
-        >
-        <span id="volumeText">25%</span>
-    </div>
+    <button id="playButton">🎵 音楽を再生</button>
+</div>
 
-    <audio id="bgm" src="birthday1.mp3" autoplay></audio>
+<audio id="bgm" src="birthday1.mp3"></audio>
 
     <script>
-        const bgm = document.getElementById("bgm");
-        const volume = document.getElementById("volume");
-        const volumeText = document.getElementById("volumeText");
+    const bgm = document.getElementById("bgm");
+    const playButton = document.getElementById("playButton");
 
-        bgm.volume = 0.25;
+    bgm.volume = 0.25;
 
-        volume.addEventListener("input", function() {
-            bgm.volume = Number(volume.value);
-            volumeText.textContent =
-                Math.round(volume.value * 100) + "%";
-        });
-    </script>
+    playButton.addEventListener("click", function() {
+        bgm.play();
+        playButton.textContent = "🎵 再生中";
+        playButton.disabled = true;
+    });
+
+    bgm.addEventListener("ended", function() {
+        playButton.textContent = "🎵 再生終了";
+    });
+</script>
 </body>
 </html>
