@@ -81,16 +81,11 @@
     const bgm = document.getElementById("bgm");
     const playButton = document.getElementById("playButton");
 
-    bgm.volume = 0.25;
+    bgm.volume = 0.4;
 
     playButton.addEventListener("click", function() {
+        bgm.currentTime = 0;
         bgm.play();
-        playButton.textContent = "🎵 再生中";
-        playButton.disabled = true;
-    });
-
-    bgm.addEventListener("ended", function() {
-        playButton.textContent = "🎵 再生終了";
     });
 </script>
 </body>
