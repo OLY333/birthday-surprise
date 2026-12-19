@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>パスワード</title>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById("password").value;
+
+            if (password === "1221") {
+                const result = document.getElementById("result");
+                result.textContent = "3";
+
+                setTimeout(function() {
+                    result.textContent = "2";
+                }, 1000);
+
+                setTimeout(function() {
+                    result.textContent = "1";
+                }, 2000);
+
+                setTimeout(function() {
+                    document.getElementById("fade").style.opacity = "1";
+                }, 3000);
+
+                setTimeout(function() {
+                    location.href = "birthday.html";
+                }, 4000);
+            } else {
+                alert("わざと間違えないでね");
+            }
+        }
+    </script>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        margin: 0 0 28px;
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    #password {
+        width: min(100%, 280px);
+        padding: 14px;
+        font-size: 18px;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+    }
+
+    button {
+        margin-top: 16px;
+        padding: 14px 32px;
+        font-size: 18px;
+        color: black;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #result {
+        min-height: 48px;
+        margin-top: 20px;
+        font-size: 32px;
+    }
+
+    #fade {
+        position: fixed;
+        inset: 0;
+        background-color: black;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1s;
+    }
+</style>
+</head>
+
+<body>
+    <h1>パスワードを入力してください</h1>
+
+    <input type="password" id="password" aria-label="パスワード">
+    <button onclick="checkPassword()">次へ</button>
+
+    <div id="result"></div>
+    <div id="fade"></div>
+</body>
+</html>

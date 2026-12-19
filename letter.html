@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>手紙</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #bdf3fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .paper {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            aspect-ratio: 1414 / 2048;
+            margin: 0 auto;
+            background-image: url("birthdayletter.png");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            container-type: inline-size;
+        }
+
+        .message {
+            position: absolute;
+            top: 20.6%;
+            left: 15.7%;
+            width: 68.5%;
+            font-size: clamp(13px, 3.5cqw, 20px);
+            line-height: 5.3cqw;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .music-control {
+            width: min(90%, 300px);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .music-control input {
+            width: 130px;
+            accent-color: #ff6699;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="paper">
+        <div class="message">杏菜へ
+
+18歳の誕生日おめでとう！
+初めて話したときは一期一会で終わると思っていた出会いがここまで続くと思わなかったけど、勇気を出してくれたおかげで誕生日を祝うことができて嬉しいし、杏とも 出会えたことに感謝してます。
+ 出会ってから3か月しか経ってないけど、話を聞いてくれたり、元気をくれたりして本当にありがとう。
+まだまだ杏菜の知らないことがたくさんあるので、これからも色々な話をしながら仲良くしていきたいです。
+
+腕相撲しようね💪
+</div>
+    </main>
+
+    <div class="music-control">
+        <span>🎵 BGM</span>
+        <input
+            type="range"
+            id="volume"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.25"
+        >
+        <span id="volumeText">25%</span>
+    </div>
+
+    <audio id="bgm" src="birthday song.mp3" autoplay></audio>
+
+    <script>
+        const bgm = document.getElementById("bgm");
+        const volume = document.getElementById("volume");
+        const volumeText = document.getElementById("volumeText");
+
+        bgm.volume = 0.25;
+
+        volume.addEventListener("input", function() {
+            bgm.volume = Number(volume.value);
+            volumeText.textContent =
+                Math.round(volume.value * 100) + "%";
+        });
+    </script>
+</body>
+</html>
